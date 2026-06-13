@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scale-XL — Human-led, AI-powered growth</title>
+<meta name="description" content="Scale-XL turns your business, idea, budget and assets into a clear growth path. Human-led, AI-powered growth infrastructure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ===== CONFIG: change the booking link in one place ===== */
+  /* Replace the href on .book-link buttons below with your WhatsApp/Calendly URL */
+
+  :root{
+    --bg:#070b16;
+    --bg-2:#0b1222;
+    --panel:#0e1729;
+    --panel-2:#111d33;
+    --line:rgba(120,160,220,.14);
+    --line-strong:rgba(120,180,230,.28);
+    --text:#e8eefb;
+    --muted:#93a4c4;
+    --muted-2:#6f82a3;
+    --cyan:#22d3ee;
+    --teal:#2dd4bf;
+    --glow:rgba(34,211,238,.45);
+    --radius:18px;
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* ambient glow field */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(900px 500px at 78% -8%, rgba(34,211,238,.16), transparent 60%),
+      radial-gradient(800px 600px at -5% 12%, rgba(45,212,191,.10), transparent 55%),
+      radial-gradient(700px 500px at 50% 120%, rgba(34,211,238,.08), transparent 60%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-1;opacity:.5;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 75%);
+            mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 75%);
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  h1,h2,h3,.logo{font-family:'Sora',sans-serif;letter-spacing:-.02em;line-height:1.1}
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(7,11,22,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-weight:800;font-size:21px;display:flex;align-items:center;gap:10px}
+  .logo .dot{width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px 3px var(--glow)}
+  .logo b{background:linear-gradient(90deg,var(--cyan),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .navlinks{display:flex;align-items:center;gap:6px}
+  .navlinks button.tab{
+    background:none;border:0;color:var(--muted);font:600 14.5px 'Inter',sans-serif;
+    padding:9px 15px;border-radius:10px;cursor:pointer;transition:.2s;
+  }
+  .navlinks button.tab:hover{color:var(--text);background:rgba(255,255,255,.04)}
+  .navlinks button.tab.active{color:var(--text);background:rgba(34,211,238,.10)}
+  .book-link{
+    margin-left:8px;padding:10px 18px;border-radius:11px;font:700 14px 'Inter',sans-serif;
+    color:#04121a;background:linear-gradient(90deg,var(--cyan),var(--teal));
+    box-shadow:0 6px 24px -6px var(--glow);transition:.2s;border:0;cursor:pointer;display:inline-block;
+  }
+  .book-link:hover{transform:translateY(-1px);box-shadow:0 10px 30px -6px var(--glow)}
+  .menu-btn{display:none;background:none;border:1px solid var(--line-strong);color:var(--text);border-radius:9px;width:42px;height:38px;font-size:18px;cursor:pointer}
+
+  /* ===== GENERIC SECTION ===== */
+  section{padding:84px 0}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font:600 12.5px 'Inter';letter-spacing:.14em;text-transform:uppercase;
+    color:var(--cyan);background:rgba(34,211,238,.08);border:1px solid var(--line-strong);
+    padding:7px 14px;border-radius:999px;margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px 2px var(--glow)}
+  .lead{color:var(--muted);font-size:17px;max-width:640px}
+  .section-head{text-align:center;margin:0 auto 52px;max-width:720px}
+  .section-head h2{font-size:clamp(28px,4vw,42px);font-weight:700;margin-bottom:16px}
+  .section-head .lead{margin:0 auto}
+
+  /* ===== HERO ===== */
+  .hero{padding:96px 0 70px;text-align:center;position:relative}
+  .hero h1{font-size:clamp(36px,6vw,68px);font-weight:800;margin:20px auto 22px;max-width:920px}
+  .hero h1 .hl{background:linear-gradient(90deg,var(--cyan),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.sub{color:var(--muted);font-size:clamp(16px,2vw,19px);max-width:660px;margin:0 auto 34px}
+  .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:54px}
+  .btn-ghost{padding:13px 26px;border-radius:12px;font:700 15px 'Inter';border:1px solid var(--line-strong);color:var(--text);background:rgba(255,255,255,.02);cursor:pointer;transition:.2s}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+  .btn-primary{padding:14px 28px;border-radius:12px;font:700 15px 'Inter';color:#04121a;background:linear-gradient(90deg,var(--cyan),var(--teal));box-shadow:0 8px 30px -6px var(--glow);cursor:pointer;border:0;transition:.2s;display:inline-block}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .pillrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .pill{font:600 13px 'Inter';color:var(--muted);border:1px solid var(--line);background:var(--panel);padding:8px 15px;border-radius:999px}
+  .pill span{color:var(--teal)}
+
+  /* hero dashboard mock */
+  .hero-board{
+    max-width:980px;margin:54px auto 0;border:1px solid var(--line-strong);border-radius:22px;
+    background:linear-gradient(180deg,var(--panel),var(--bg-2));padding:18px;
+    box-shadow:0 40px 100px -40px rgba(0,0,0,.8),0 0 0 1px rgba(34,211,238,.04) inset;
+  }
+  .board-bar{display:flex;align-items:center;gap:7px;padding:4px 6px 14px}
+  .board-bar i{width:11px;height:11px;border-radius:50%;background:var(--line-strong);display:inline-block}
+  .board-bar i:first-child{background:#ff5f57}.board-bar i:nth-child(2){background:#ffbd2e}.board-bar i:nth-child(3){background:#28c840}
+  .board-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px}
+  .mini{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left}
+  .mini .k{font:600 11px 'Inter';letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2)}
+  .mini .v{font-family:'Sora';font-weight:700;font-size:26px;margin-top:6px}
+  .mini .v small{font-size:13px;color:var(--teal);font-weight:600}
+  .spark{height:40px;margin-top:12px;display:flex;align-items:flex-end;gap:4px}
+  .spark span{flex:1;background:linear-gradient(180deg,var(--cyan),rgba(34,211,238,.15));border-radius:3px 3px 0 0;opacity:.85}
+  .flowmini{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:16px;justify-content:space-between}
+  .flowmini .node{font:600 12.5px 'Inter';color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:7px 12px;border-radius:9px;white-space:nowrap}
+  .flowmini .arr{color:var(--cyan);font-size:13px}
+
+  /* ===== HEADACHE ===== */
+  .chaos{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;max-width:760px}
+  .chaos span{font:600 13.5px 'Inter';color:var(--muted);border:1px dashed var(--line-strong);padding:9px 14px;border-radius:10px;background:rgba(255,255,255,.015)}
+  .headache-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .headache-grid .lead{font-size:18px;max-width:none}
+  @media(max-width:820px){.headache-grid{grid-template-columns:1fr}}
+
+  /* ===== CARDS ===== */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{
+    background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid var(--line);
+    border-radius:var(--radius);padding:24px;transition:.25s;position:relative;overflow:hidden;
+  }
+  .card::after{content:"";position:absolute;inset:0;border-radius:var(--radius);padding:1px;background:linear-gradient(140deg,rgba(34,211,238,.4),transparent 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:.25s}
+  .card:hover{transform:translateY(-4px);border-color:var(--line-strong)}
+  .card:hover::after{opacity:1}
+  .card .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:rgba(34,211,238,.10);border:1px solid var(--line-strong);font-size:20px;margin-bottom:14px}
+  .card h3{font-size:17px;font-weight:600;margin-bottom:7px}
+  .card p{color:var(--muted);font-size:14.5px}
+  @media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.cards{grid-template-columns:1fr}}
+
+  /* ===== HUMAN+AI split ===== */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .split .panel{background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .split .panel h3{font-size:21px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .split .panel .tag{font:700 11px 'Inter';letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+  .split .panel ul{list-style:none;margin-top:14px;display:grid;gap:9px}
+  .split .panel li{color:var(--muted);font-size:14.5px;padding-left:24px;position:relative}
+  .split .panel li::before{content:"→";position:absolute;left:0;color:var(--teal)}
+  .split .center-note{grid-column:1/-1;text-align:center;color:var(--muted);font-size:15.5px;margin-top:6px}
+  .split .center-note b{color:var(--text)}
+  @media(max-width:760px){.split{grid-template-columns:1fr}}
+
+  /* ===== PROCESS FLOW ===== */
+  .flow{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 12px;text-align:center;position:relative}
+  .step .n{font-family:'Sora';font-weight:800;font-size:13px;color:var(--cyan);opacity:.7}
+  .step .t{font:600 13px 'Inter';margin-top:8px}
+  @media(max-width:900px){.flow{grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:520px){.flow{grid-template-columns:repeat(2,1fr)}}
+
+  /* ===== BUDGET ===== */
+  .budget-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+  .bcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .bcard h4{font-family:'Sora';font-size:15px;margin-bottom:8px;color:var(--teal)}
+  .bcard p{color:var(--muted);font-size:14px}
+  @media(max-width:760px){.budget-grid{grid-template-columns:1fr}}
+
+  /* ===== PRICING ===== */
+  .pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
+  .price{background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;position:relative;display:flex;flex-direction:column;height:100%}
+  .price.feat{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 30px 70px -40px var(--glow)}
+  .price .badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);font:700 10.5px 'Inter';letter-spacing:.1em;text-transform:uppercase;color:#04121a;background:linear-gradient(90deg,var(--cyan),var(--teal));padding:5px 13px;border-radius:999px}
+  .price .name{font-family:'Sora';font-weight:700;font-size:18px}
+  .price .amt{font-family:'Sora';font-weight:800;font-size:30px;margin:12px 0 4px}
+  .price .amt small{font-size:14px;color:var(--muted);font-weight:600}
+  .price .for{color:var(--muted);font-size:13.5px;min-height:38px}
+  .price ul{list-style:none;margin:16px 0 20px;display:grid;gap:9px;flex:1}
+  .price li{color:var(--text);font-size:13.5px;padding-left:22px;position:relative;opacity:.92}
+  .price li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
+  .price .inh{color:var(--muted);font-style:italic}
+  .price .pbtn{text-align:center;padding:11px;border-radius:11px;font:700 14px 'Inter';cursor:pointer;border:1px solid var(--line-strong);color:var(--text);background:rgba(255,255,255,.02);transition:.2s}
+  .price.feat .pbtn{color:#04121a;background:linear-gradient(90deg,var(--cyan),var(--teal));border:0}
+  .price .pbtn:hover{border-color:var(--cyan)}
+  .price-note{text-align:center;color:var(--muted-2);font-size:13px;margin-top:22px;max-width:680px;margin-left:auto;margin-right:auto}
+  @media(max-width:1000px){.pricing{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.pricing{grid-template-columns:1fr}}
+
+  /* ===== FINAL CTA ===== */
+  .finalcta{text-align:center;background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid var(--line-strong);border-radius:26px;padding:64px 28px;position:relative;overflow:hidden}
+  .finalcta::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 240px at 50% 0%,rgba(34,211,238,.18),transparent 70%)}
+  .finalcta h2{font-size:clamp(26px,4vw,40px);font-weight:800;max-width:680px;margin:0 auto 24px;position:relative}
+
+  /* ===== CHECKLIST PAGE ===== */
+  .cl-hero{padding:80px 0 30px;text-align:center}
+  .cl-hero h1{font-size:clamp(32px,5vw,52px);font-weight:800;margin:18px auto 16px;max-width:760px}
+  .cl-hero p{color:var(--muted);font-size:18px;max-width:620px;margin:0 auto}
+  .cl-stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .cl-stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 20px;text-align:center}
+  .cl-stat b{font-family:'Sora';font-size:22px;display:block;color:var(--cyan)}
+  .cl-stat span{font-size:12.5px;color:var(--muted)}
+  .acc{max-width:840px;margin:0 auto;display:grid;gap:12px}
+  .item{background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.2s}
+  .item.open{border-color:var(--line-strong)}
+  .item .q{width:100%;text-align:left;background:none;border:0;color:var(--text);cursor:pointer;padding:18px 22px;display:flex;align-items:center;gap:16px;font:600 16px 'Inter'}
+  .item .q .num{font-family:'Sora';font-weight:800;font-size:13px;color:var(--cyan);min-width:26px}
+  .item .q .chev{margin-left:auto;color:var(--muted);transition:.25s;font-size:18px}
+  .item.open .q .chev{transform:rotate(45deg);color:var(--cyan)}
+  .item .a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+  .item .a .inner{padding:0 22px 20px 64px}
+  .item .a ul{list-style:none;display:grid;gap:8px}
+  .item .a li{color:var(--muted);font-size:14.5px;padding-left:22px;position:relative}
+  .item .a li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:2px;border:1.5px solid var(--teal)}
+  .softcta{max-width:840px;margin:40px auto 0;text-align:center;background:rgba(34,211,238,.05);border:1px solid var(--line);border-radius:16px;padding:30px}
+  .softcta p{color:var(--muted);margin-bottom:16px;font-size:16px}
+
+  /* ===== FOOTER ===== */
+  footer{border-top:1px solid var(--line);padding:40px 0;margin-top:30px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;color:var(--muted-2);font-size:13.5px}
+  .foot .logo{font-size:17px}
+
+  .page{display:none}
+  .page.active{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  @media(max-width:760px){
+    .navlinks{display:none}
+    .menu-btn{display:block}
+    .navlinks.show{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg-2);border-bottom:1px solid var(--line);padding:14px;gap:8px}
+    .navlinks.show .book-link{margin:6px 0 0;text-align:center}
+    .board-grid{grid-template-columns:1fr 1fr}
+  }
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(22px);transition:.6s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><span class="dot"></span>Scale<b>-XL</b></div>
+    <nav class="navlinks" id="nav">
+      <button class="tab active" data-page="home">Home</button>
+      <button class="tab" data-page="checklist">Checklist</button>
+      <a class="book-link" href="#contact" data-book>Book a Growth Review</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn">☰</button>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<main class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Human-led · AI-powered</span>
+      <h1>You run the business.<br><span class="hl">We build the growth system.</span></h1>
+      <p class="sub">Human-led, AI-powered growth infrastructure for businesses that want a clearer path to clients — without managing the chaos alone.</p>
+      <div class="hero-cta">
+        <a class="btn-primary" href="#contact" data-book>Book a Growth Review</a>
+        <button class="btn-ghost" data-goto="checklist">See the owner's checklist</button>
+      </div>
+      <div class="pillrow">
+        <span class="pill"><span>●</span> Strategy, not just tools</span>
+        <span class="pill"><span>●</span> Guided by a person</span>
+        <span class="pill"><span>●</span> Built to your budget</span>
+      </div>
+
+      <div class="hero-board reveal">
+        <div class="board-bar"><i></i><i></i><i></i></div>
+        <div class="board-grid">
+          <div class="mini">
+            <div class="k">Growth path clarity</div>
+            <div class="v">100% <small>mapped</small></div>
+            <div class="spark"><span style="height:30%"></span><span style="height:45%"></span><span style="height:40%"></span><span style="height:62%"></span><span style="height:55%"></span><span style="height:78%"></span><span style="height:70%"></span><span style="height:95%"></span></div>
+          </div>
+          <div class="mini"><div class="k">Assets organized</div><div class="v">12<small> / areas</small></div><div class="spark"><span style="height:40%"></span><span style="height:55%"></span><span style="height:50%"></span><span style="height:70%"></span><span style="height:85%"></span></div></div>
+          <div class="mini"><div class="k">Budget fit</div><div class="v">Lean<small> → scale</small></div><div class="spark"><span style="height:25%"></span><span style="height:40%"></span><span style="height:60%"></span><span style="height:75%"></span><span style="height:90%"></span></div></div>
+          <div class="flowmini">
+            <span class="node">Intake</span><span class="arr">→</span>
+            <span class="node">Audit</span><span class="arr">→</span>
+            <span class="node">Research</span><span class="arr">→</span>
+            <span class="node">Strategy</span><span class="arr">→</span>
+            <span class="node">Build plan</span><span class="arr">→</span>
+            <span class="node">Launch</span><span class="arr">→</span>
+            <span class="node">Track</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap headache-grid reveal">
+      <div>
+        <span class="eyebrow">The real headache</span>
+        <h2 style="font-size:clamp(26px,3.6vw,38px);font-weight:700;margin-bottom:14px">Starting or growing a business isn't one task.</h2>
+        <p class="lead">Before you can sell properly, a dozen things have to be figured out — and most of them depend on each other. Trying to hold all of it in your head is where momentum dies.</p>
+      </div>
+      <div class="chaos">
+        <span>Website</span><span>Landing pages</span><span>Branding</span><span>Social pages</span>
+        <span>Content</span><span>Videos</span><span>Ads</span><span>Funnels</span>
+        <span>Budget planning</span><span>Tools</span><span>Analytics</span><span>Follow-up</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:30px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">What Scale-XL does</span>
+        <h2>One system that turns scattered work into a plan</h2>
+        <p class="lead">We take your business, idea, budget and existing assets — and turn them into a clear, ordered growth path.</p>
+      </div>
+      <div class="cards" id="serviceCards"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Human-led, AI-powered</span>
+        <h2>You're not left alone with an AI</h2>
+        <p class="lead">A person guides the work from intake to strategy to execution. AI does the heavy lifting underneath.</p>
+      </div>
+      <div class="split reveal">
+        <div class="panel">
+          <span class="tag">AI handles</span>
+          <h3>Speed &amp; volume</h3>
+          <ul>
+            <li>Fast research and market scans</li>
+            <li>Organizing scattered information</li>
+            <li>Producing options and drafts</li>
+            <li>Repetitive production work at scale</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <span class="tag">A person decides</span>
+          <h3>Judgment &amp; fit</h3>
+          <ul>
+            <li>What actually fits your business</li>
+            <li>What to build first vs. later</li>
+            <li>Where the budget should go</li>
+            <li>The call on direction and quality</li>
+          </ul>
+        </div>
+        <p class="center-note">AI helps speed, organize, research and produce. <b>Human judgment decides what fits.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>Eight steps, one direction</h2>
+      </div>
+      <div class="flow reveal">
+        <div class="step"><div class="n">01</div><div class="t">Intake</div></div>
+        <div class="step"><div class="n">02</div><div class="t">Audit</div></div>
+        <div class="step"><div class="n">03</div><div class="t">Research</div></div>
+        <div class="step"><div class="n">04</div><div class="t">Strategy</div></div>
+        <div class="step"><div class="n">05</div><div class="t">Build plan</div></div>
+        <div class="step"><div class="n">06</div><div class="t">Launch setup</div></div>
+        <div class="step"><div class="n">07</div><div class="t">Track</div></div>
+        <div class="step"><div class="n">08</div><div class="t">Improve</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Budget fit</span>
+        <h2>Not every business starts with the same budget</h2>
+        <p class="lead">So we don't pretend they do. We decide what's realistic now, what to build first, and what can wait.</p>
+      </div>
+      <div class="budget-grid reveal">
+        <div class="bcard"><h4>What's realistic now</h4><p>An honest read on what your current budget can actually support.</p></div>
+        <div class="bcard"><h4>What to build first</h4><p>The few moves that create momentum before anything else.</p></div>
+        <div class="bcard"><h4>What can wait</h4><p>The nice-to-haves that shouldn't drain early budget.</p></div>
+        <div class="bcard"><h4>Where to spend</h4><p>The places where money returns the most clarity or clients.</p></div>
+        <div class="bcard"><h4>What can be lean</h4><p>Where smart, low-cost execution is more than enough.</p></div>
+        <div class="bcard"><h4>What needs investment</h4><p>The areas where under-spending quietly costs you more.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Pricing</span>
+        <h2>Start where you are. Scale when you're ready.</h2>
+        <p class="lead">Demo pricing — adjust freely. Pick the depth that matches your stage.</p>
+      </div>
+      <div class="pricing reveal">
+        <div class="price">
+          <div class="name">Starter Clarity</div>
+          <div class="amt">€1,750</div>
+          <div class="for">Idea validation and a smart first step.</div>
+          <ul>
+            <li>Business intake</li><li>Market research</li><li>Competitor scan</li>
+            <li>Budget fit check</li><li>Core growth strategy</li><li>Basic brand direction</li><li>First action plan</li>
+          </ul>
+          <a class="pbtn" href="#contact" data-book>Book a Growth Review</a>
+        </div>
+        <div class="price feat">
+          <div class="badge">Most chosen</div>
+          <div class="name">Launch Builder</div>
+          <div class="amt">€3,950</div>
+          <div class="for">For businesses ready to launch properly.</div>
+          <ul>
+            <li class="inh">Everything in Starter</li>
+            <li>Brand direction</li><li>Landing page plan</li><li>Website / page structure</li>
+            <li>Content plan</li><li>Ad concept plan</li><li>Funnel setup plan</li><li>Lead flow plan</li>
+          </ul>
+          <a class="pbtn" href="#contact" data-book>Book a Growth Review</a>
+        </div>
+        <div class="price">
+          <div class="name">Growth Engine</div>
+          <div class="amt">€7,950</div>
+          <div class="for">For businesses that want the full setup.</div>
+          <ul>
+            <li class="inh">Everything in Launch Builder</li>
+            <li>Website / landing build direction</li><li>Campaign structure</li>
+            <li>Content &amp; video plan</li><li>Ad creative direction</li>
+            <li>Funnel &amp; lead flow</li><li>Analytics &amp; reporting</li><li>Optimization roadmap</li>
+          </ul>
+          <a class="pbtn" href="#contact" data-book>Book a Growth Review</a>
+        </div>
+        <div class="price">
+          <div class="name">Custom Scale</div>
+          <div class="amt">Custom <small>price</small></div>
+          <div class="for">Complex businesses, multiple products, or full-scale growth infrastructure.</div>
+          <ul>
+            <li>Scoped to your situation</li><li>Multiple products / brands</li>
+            <li>Full growth infrastructure</li><li>Built around your team</li>
+          </ul>
+          <a class="pbtn" href="#contact" data-book>Talk to us</a>
+        </div>
+      </div>
+      <p class="price-note">Ad budget, paid tools, domain, hosting, subscriptions and third-party costs are separate unless included in a custom package.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="finalcta reveal">
+        <h2>You bring the business.<br>We organize the growth path.</h2>
+        <a class="btn-primary" href="#contact" data-book>Book a Growth Review</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= CHECKLIST ================= -->
+<main class="page" id="page-checklist">
+  <section class="cl-hero">
+    <div class="wrap">
+      <span class="eyebrow">Free resource</span>
+      <h1>New Business Owner Checklist</h1>
+      <p>Before you can sell, there are many things to figure out. A good idea needs structure, research, clear positioning, the right assets, and a realistic plan.</p>
+      <div class="cl-stats">
+        <div class="cl-stat"><b>18</b><span>areas to cover</span></div>
+        <div class="cl-stat"><b>100+</b><span>practical checks</span></div>
+        <div class="cl-stat"><b>0</b><span>cost to use this</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="acc" id="acc"></div>
+      <div class="softcta reveal">
+        <p>Need help organizing this into a clear growth path?</p>
+        <a class="btn-primary" href="#contact" data-book data-goto-contact>Book a Growth Review</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="logo"><span class="dot"></span>Scale<b>-XL</b></div>
+    <div>Human-led, AI-powered growth · Demo site</div>
+    <div>© <span id="yr"></span> Scale-XL</div>
+  </div>
+</footer>
+
+<script>
+/* ---------- data ---------- */
+const services = [
+  ["🧭","Business intake","We start by understanding the business, the goal, and what already exists."],
+  ["🔎","Market research","Who's buying, what they want, and where the real demand sits."],
+  ["🎯","Niche & competitors","Where you fit, who else is playing, and how to stand apart."],
+  ["📐","Strategy","A clear plan that connects the pieces instead of random tactics."],
+  ["🎨","Branding direction","How the business should look, sound and feel to the right people."],
+  ["🖥️","Website & landing","Structure and build direction for pages that actually convert."],
+  ["📱","Social media setup","The right platforms, set up properly — not everywhere at once."],
+  ["✍️","Content planning","What to post, why, and in what order to build trust."],
+  ["🎬","Video & creative","Creative direction for content that looks like it belongs."],
+  ["📣","Ad campaign structure","How campaigns are built before a cent of budget goes in."],
+  ["🔗","Funnel & lead flow","The path from stranger to lead to client — mapped, not guessed."],
+  ["💶","Budget fit planning","What to spend, where, and what to skip for now."],
+  ["📊","Analytics & improvement","Track what matters and improve from real numbers."],
+];
+
+const checklist = [
+  ["Business Idea Clarity",["Can you explain the idea in one sentence?","Who exactly is it for?","What problem does it solve?","Why would someone choose you over doing nothing?","Is it a business or still just an idea?"]],
+  ["Market Research",["Is there real demand for this?","Who is the actual buyer (not just 'everyone')?","Where do they already spend time and money?","What do they search for?","What price are they used to paying?"]],
+  ["Niche & Positioning",["Are you trying to serve too many people at once?","What's the one segment you can win first?","What makes you different in a sentence?","What do you NOT do?"]],
+  ["Competitor & Player Map",["Who are the top 3–5 competitors?","What do they do well?","Where are the gaps they're ignoring?","What can you realistically beat them on?"]],
+  ["Offer Design",["What exactly are you selling?","What's included and what isn't?","Is there a clear entry offer?","Does the price match the value and the market?"]],
+  ["Branding",["Do you have a clear name and logo?","Consistent colors and fonts?","A tone of voice that fits the audience?","Does it look trustworthy at a glance?"]],
+  ["Website & Landing Pages",["Do you have a home for the business online?","Is there one clear action per page?","Is it fast and mobile-friendly?","Is the offer obvious within 5 seconds?"]],
+  ["Social Media Setup",["Which platforms actually fit your audience?","Are profiles complete and on-brand?","Is there a link to take action?","Are you posting with a purpose, not randomly?"]],
+  ["Content Strategy",["Do you know what topics to cover?","Is there a posting rhythm you can keep?","Does content lead somewhere (an offer, a list)?","Are you reusing content across platforms?"]],
+  ["Video & Creative Assets",["Do you have basic brand visuals ready?","Any short video for ads or social?","Consistent look across creatives?","Captions and formats for each platform?"]],
+  ["Advertising Platform Choice",["Where does your audience actually hang out?","Which platform fits your offer and budget?","Are you ready before spending, or guessing?","Do you have tracking in place?"]],
+  ["Funnel & Lead Flow",["What happens after someone shows interest?","Is there a way to capture the lead?","Is there a follow-up sequence?","Does every step lead to the next?"]],
+  ["Budget Planning",["What can you realistically spend now?","What's for build vs. ad spend vs. tools?","What's the first thing worth paying for?","What can wait until there's revenue?"]],
+  ["Tools & Tech Setup",["Do you have the essential tools, not 20 extra ones?","Is everything connected (forms, email, analytics)?","Are logins and access organized?","Is anything paid for but unused?"]],
+  ["Legal, Trust & Business Readiness",["Is the business properly registered?","Terms, privacy, and basic legal in place?","Payment method set up?","Does the business look credible to a stranger?"]],
+  ["Sales Process",["What happens when someone wants to buy?","Who handles enquiries and how fast?","Is pricing clear before the conversation?","Is there a simple way to close and onboard?"]],
+  ["Analytics & Improvement",["Do you know your key numbers?","Can you see what's working and what isn't?","Do you review regularly, not just once?","Do decisions come from data or feelings?"]],
+  ["Management Headache",["Is all of this in one place or scattered?","Do you know the order to tackle it in?","Are you the bottleneck for everything?","Is there a clear next step today?"]],
+];
+
+/* ---------- render services ---------- */
+const sc = document.getElementById('serviceCards');
+services.forEach(([ic,h,p])=>{
+  const d=document.createElement('div');d.className='card';
+  d.innerHTML=`<div class="ic">${ic}</div><h3>${h}</h3><p>${p}</p>`;sc.appendChild(d);
+});
+
+/* ---------- render checklist ---------- */
+const acc=document.getElementById('acc');
+checklist.forEach(([title,items],i)=>{
+  const n=String(i+1).padStart(2,'0');
+  const d=document.createElement('div');d.className='item';
+  d.innerHTML=`<button class="q"><span class="num">${n}</span>${title}<span class="chev">+</span></button>
+    <div class="a"><div class="inner"><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`;
+  acc.appendChild(d);
+  d.querySelector('.q').addEventListener('click',()=>{
+    const a=d.querySelector('.a');const open=d.classList.contains('open');
+    if(open){d.classList.remove('open');a.style.maxHeight=null;}
+    else{d.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}
+  });
+});
+
+/* ---------- page switching ---------- */
+const tabs=document.querySelectorAll('.tab');
+function show(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  tabs.forEach(t=>t.classList.toggle('active',t.dataset.page===page));
+  window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});
+  document.getElementById('nav').classList.remove('show');
+  observeReveals();
+}
+tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.page)));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.goto)));
+
+/* book buttons -> if on checklist, jump home to contact */
+document.querySelectorAll('[data-book]').forEach(b=>{
+  b.addEventListener('click',(e)=>{
+    if(!document.getElementById('page-home').classList.contains('active')){
+      e.preventDefault();show('home');
+      setTimeout(()=>document.getElementById('contact').scrollIntoView({behavior:'smooth'}),80);
+    }
+  });
+});
+
+/* mobile menu */
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('nav').classList.toggle('show'));
+
+/* reveal on scroll */
+let io;
+function observeReveals(){
+  if(io)io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.12});
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+}
+observeReveals();
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
